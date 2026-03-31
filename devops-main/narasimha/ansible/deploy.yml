@@ -1,0 +1,19 @@
+---
+- name: Deploy Student Feedback App
+  hosts: web
+  become: yes
+
+  vars:
+    image_name: student-feedback-app
+    container_name: feedback-container
+    app_port: 5000
+
+  tasks:
+    - name: Stop old container if running
+      shell: docker stop {{ container_name }} || true
+
+    - name: Remove old container if exists
+      shell: docker rm {{ container_name }} || true
+
+    - name: Run new container
+      shell: docker run -d -p {{ app_port }}:5000 --name {{ container_name }} {{ image_name }}
